@@ -1,0 +1,3150 @@
+{
+  "investigations": [
+    {
+      "id": "INV-1001",
+      "title": "Northstar Bank OTP Suspension SMS",
+      "channel": "message",
+      "submittedAt": "2026-12-25T13:27:37.497Z",
+      "updatedAt": "2026-12-25T13:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 1 & 4 — Bank OTP Smishing",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "Critical Smishing / Phishing",
+      "threatCategory": "Smishing — Credential Theft",
+      "riskScore": 93,
+      "riskLevel": "critical",
+      "confidence": 90,
+      "insufficientEvidence": false,
+      "summary": "Critical Smishing / Phishing. Scored 93/100 risk with 90% confidence based on 6 threat indicator(s).",
+      "recommendedActions": [
+        "Do not reply, share OTPs, or click any embedded links. Block the sender and contact the organization using an official phone number."
+      ],
+      "originalPayload": {
+        "text": "URGENT: Your Northstar Bank account will be suspended within 2 hours due to unusual login activity. Share your 6-digit OTP and verify your identity immediately at https://northstar-verify-login.xyz/secure/otp to prevent permanent closure.",
+        "sender": "+1-415-555-0192"
+      },
+      "messageAnalysis": {
+        "classification": "Critical Smishing / Phishing",
+        "threatCategory": "Smishing — Credential Theft",
+        "senderInfo": "+1-415-555-0192",
+        "content": "URGENT: Your Northstar Bank account will be suspended within 2 hours due to unusual login activity. Share your 6-digit OTP and verify your identity immediately at https://northstar-verify-login.xyz/secure/otp to prevent permanent closure.",
+        "extractedUrls": [
+          {
+            "rawUrl": "https://northstar-verify-login.xyz/secure/otp",
+            "normalizedUrl": "https://northstar-verify-login.xyz/secure/otp",
+            "parsedValid": true,
+            "protocol": "https:",
+            "hostname": "northstar-verify-login.xyz",
+            "registeredDomain": "northstar-verify-login.xyz",
+            "subdomains": [],
+            "subdomainDepth": 0,
+            "tld": "xyz",
+            "port": null,
+            "path": "/secure/otp",
+            "query": "",
+            "hasIpAddress": false,
+            "hasPunycode": false,
+            "hasHomoglyphs": false,
+            "homoglyphChars": [],
+            "isShortener": false,
+            "hasEmbeddedCredentials": false,
+            "hasUnusualEncoding": false,
+            "usesSuspiciousPort": false,
+            "usesHttps": true,
+            "suspiciousQueryKeys": [],
+            "brandMatch": {
+              "brand": "Northstar Bank",
+              "officialDomain": "northstarbank.com",
+              "similarity": 0.82,
+              "method": "brand keyword placement analysis",
+              "reason": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\"."
+            },
+            "riskScore": 64,
+            "confidence": 90,
+            "tokenHighlights": [
+              {
+                "segment": "https://",
+                "role": "protocol",
+                "suspicious": false,
+                "note": "HTTPS encrypts transit only; it does not verify site legitimacy."
+              },
+              {
+                "segment": "northstar-verify-login",
+                "role": "domain",
+                "suspicious": true,
+                "note": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\"."
+              },
+              {
+                "segment": ".xyz",
+                "role": "tld",
+                "suspicious": true,
+                "note": "Top-level domain .xyz is frequently abused in transient phishing infrastructure."
+              },
+              {
+                "segment": "/secure/otp",
+                "role": "path",
+                "suspicious": true,
+                "note": "Sensitive action keywords in path: secure, otp."
+              }
+            ],
+            "flags": [
+              "Potential impersonation of Northstar Bank",
+              "High-abuse TLD (.xyz)",
+              "Credential/action path keywords (secure, otp)",
+              "Multiple hyphens in registered domain (2)"
+            ],
+            "reputationStatus": "unavailable_external_feed",
+            "reputationNote": "External threat reputation lookups (e.g., VirusTotal, PhishTank API) are not configured. Score reflects local static structural analysis only.",
+            "recommendedAction": "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+          }
+        ],
+        "tactics": [
+          "Credential Harvesting",
+          "Fear & Coercion",
+          "Artificial Urgency",
+          "Deceptive Account Verification",
+          "Sender Identity Impersonation",
+          "Malicious / Suspicious Link"
+        ],
+        "highlights": [
+          {
+            "start": 28,
+            "end": 53,
+            "text": "account will be suspended",
+            "reason": "Threatens punitive consequences (suspension, freeze, or legal action) to pressure immediate compliance.",
+            "category": "coercion",
+            "severity": "high"
+          },
+          {
+            "start": 54,
+            "end": 68,
+            "text": "within 2 hours",
+            "reason": "Imposes compressed time pressure to discourage careful verification.",
+            "category": "urgency",
+            "severity": "moderate"
+          },
+          {
+            "start": 100,
+            "end": 122,
+            "text": "Share your 6-digit OTP",
+            "reason": "Direct request to disclose an authentication code, OTP, or password.",
+            "category": "credentials",
+            "severity": "critical"
+          },
+          {
+            "start": 127,
+            "end": 147,
+            "text": "verify your identity",
+            "reason": "Prompts account re-verification or KYC renewal outside an authenticated portal.",
+            "category": "credentials",
+            "severity": "high"
+          },
+          {
+            "start": 148,
+            "end": 159,
+            "text": "immediately",
+            "reason": "Imposes compressed time pressure to discourage careful verification.",
+            "category": "urgency",
+            "severity": "moderate"
+          },
+          {
+            "start": 163,
+            "end": 208,
+            "text": "https://northstar-verify-login.xyz/secure/otp",
+            "reason": "Potential impersonation of Northstar Bank; High-abuse TLD (.xyz); Credential/action path keywords (secure, otp); Multiple hyphens in registered domain (2)",
+            "category": "url",
+            "severity": "high"
+          }
+        ],
+        "legitimateUrgencySignals": [],
+        "riskScore": 100,
+        "confidence": 90,
+        "recommendedAction": "Do not reply, share OTPs, or click any embedded links. Block the sender and contact the organization using an official phone number."
+      },
+      "evidence": [
+        {
+          "id": "msg-otp-request",
+          "title": "Credential Harvesting",
+          "category": "credentials",
+          "severity": "critical",
+          "weight": 34,
+          "detected": "Share your 6-digit OTP",
+          "location": "Message body",
+          "whyItMatters": "Direct request to disclose an authentication code, OTP, or password.",
+          "impact": "Contributed +34 raw risk signal toward credential harvesting."
+        },
+        {
+          "id": "msg-coercion-suspend",
+          "title": "Fear & Coercion",
+          "category": "linguistic",
+          "severity": "high",
+          "weight": 22,
+          "detected": "account will be suspended",
+          "location": "Message body",
+          "whyItMatters": "Threatens punitive consequences (suspension, freeze, or legal action) to pressure immediate compliance.",
+          "impact": "Contributed +22 raw risk signal toward fear & coercion."
+        },
+        {
+          "id": "msg-artificial-urgency",
+          "title": "Artificial Urgency",
+          "category": "linguistic",
+          "severity": "moderate",
+          "weight": 12,
+          "detected": "within 2 hours",
+          "location": "Message body",
+          "whyItMatters": "Imposes compressed time pressure to discourage careful verification.",
+          "impact": "Contributed +12 raw risk signal toward artificial urgency."
+        },
+        {
+          "id": "msg-account-verify",
+          "title": "Deceptive Account Verification",
+          "category": "credentials",
+          "severity": "high",
+          "weight": 20,
+          "detected": "verify your identity",
+          "location": "Message body",
+          "whyItMatters": "Prompts account re-verification or KYC renewal outside an authenticated portal.",
+          "impact": "Contributed +20 raw risk signal toward deceptive account verification."
+        },
+        {
+          "id": "msg-sender-mismatch",
+          "title": "Personal phone number claiming brand identity",
+          "category": "impersonation",
+          "severity": "high",
+          "weight": 14,
+          "detected": "+1-415-555-0192",
+          "location": "Sender metadata",
+          "whyItMatters": "Message references Northstar Bank but originates from an unverified numeric sender rather than a registered sender ID.",
+          "impact": "Raised identity impersonation risk."
+        },
+        {
+          "id": "msg-url-northstar-verify-login.xyz",
+          "title": "Suspicious embedded URL (northstar-verify-login.xyz)",
+          "category": "url",
+          "severity": "high",
+          "weight": 29,
+          "detected": "https://northstar-verify-login.xyz/secure/otp",
+          "location": "Embedded link in message",
+          "whyItMatters": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\". Detected via brand keyword placement analysis.",
+          "impact": "Embedded URL scored 64/100 and elevated message risk."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 76,
+          "weight": 18,
+          "weightedContribution": 14
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 31,
+          "weight": 24,
+          "weightedContribution": 7
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 58,
+          "weight": 22,
+          "weightedContribution": 13
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 100,
+          "weight": 18,
+          "weightedContribution": 18
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-0AEA059A",
+        "tactics": [
+          "Credential Harvesting",
+          "Fear & Coercion",
+          "Artificial Urgency",
+          "Deceptive Account Verification",
+          "Sender Identity Impersonation",
+          "Malicious / Suspicious Link"
+        ],
+        "impersonatedBrands": [
+          "Northstar Bank"
+        ],
+        "urlProfile": [
+          "Potential impersonation of Northstar Bank",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (secure, otp)",
+          "Multiple hyphens in registered domain (2)"
+        ],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Credential Harvesting",
+          "Deceptive Account Verification"
+        ],
+        "linguisticFeatures": [
+          "Fear & Coercion",
+          "Artificial Urgency"
+        ],
+        "channelStructure": "message",
+        "signatureTokens": [
+          "brand:northstar bank",
+          "cred:credential harvesting",
+          "cred:deceptive account verification",
+          "tactic:artificial urgency",
+          "tactic:credential harvesting",
+          "tactic:deceptive account verification",
+          "tactic:fear & coercion",
+          "tactic:malicious / suspicious link",
+          "tactic:sender identity impersonation",
+          "url:credential/action path keywo",
+          "url:high-abuse tld (.xyz)",
+          "url:multiple hyphens in register",
+          "url:potential impersonation of n"
+        ]
+      },
+      "fingerprintMatches": [
+        {
+          "targetInvestigationId": "INV-1004",
+          "targetTitle": "Northstar Bank Account Verification Email",
+          "targetFingerprintId": "DDF-EB7E937D",
+          "similarityScore": 91,
+          "sharedIndicators": [
+            "Shared domain(s): northstar-verify-login.xyz",
+            "Impersonated brand: Northstar Bank",
+            "Tactic: Credential Harvesting",
+            "Tactic: Artificial Urgency"
+          ],
+          "distinctIndicators": [
+            "Different channels (MESSAGE vs EMAIL)",
+            "Only in source: Fear & Coercion",
+            "Only in source: Deceptive Account Verification",
+            "Only in match: Email Authentication Failure",
+            "Only in match: Reply-To Redirection"
+          ],
+          "explanation": "Deception fingerprints align at 91% based on 4 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        },
+        {
+          "targetInvestigationId": "INV-1005",
+          "targetTitle": "Standalone Northstar Campaign URL",
+          "targetFingerprintId": "DDF-23F4C5C3",
+          "similarityScore": 66,
+          "sharedIndicators": [
+            "Shared domain(s): northstar-verify-login.xyz",
+            "Impersonated brand: Northstar Bank"
+          ],
+          "distinctIndicators": [
+            "Different channels (MESSAGE vs URL)",
+            "Only in source: Credential Harvesting",
+            "Only in source: Fear & Coercion",
+            "Only in match: Potential impersonation of Northstar Bank",
+            "Only in match: High-abuse TLD (.xyz)"
+          ],
+          "explanation": "Deception fingerprints align at 66% based on 2 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        }
+      ],
+      "extractedDomains": [
+        "northstar-verify-login.xyz"
+      ],
+      "impersonatedBrands": [
+        "Northstar Bank"
+      ],
+      "senderIdentities": [
+        "+1-415-555-0192"
+      ],
+      "correlatedInvestigationIds": [
+        "INV-1004",
+        "INV-1005"
+      ],
+      "campaignId": "CMP-001",
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as MESSAGE and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 28,
+          "detail": "Extracted 1 domain(s), 1 brand indicator(s), and 6 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Credential Harvesting, Fear & Coercion, Artificial Urgency."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "Critical Smishing / Phishing (baseline severity 100/100, confidence 90%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 6 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-0AEA059A."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1002",
+      "title": "ApexCorp IT Mandatory Password Reset",
+      "channel": "email",
+      "submittedAt": "2026-12-26T10:27:37.497Z",
+      "updatedAt": "2026-12-26T10:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 2 & 6 — Corporate IT Phishing",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "Critical Phishing Email",
+      "threatCategory": "Spearphishing — Credential Theft",
+      "riskScore": 100,
+      "riskLevel": "critical",
+      "confidence": 94,
+      "insufficientEvidence": false,
+      "summary": "Critical Phishing Email. Scored 100/100 risk with 94% confidence based on 11 threat indicator(s).",
+      "recommendedActions": [
+        "Quarantine immediately. Do not click links, download attachments, or authorize financial transfers. Report to Security Operations."
+      ],
+      "originalPayload": {
+        "text": "Dear valued employee,\n\nYour ApexCorp corporate mailbox will expire today unless you confirm your login credentials. Kindly verify your password and keep your same password using our emergency SSO portal:\n\nhttps://apexcorp.sso-verify.xyz/auth/login\n\nFailure to respond urgently will result in your account being disabled.\n\nIT Helpdesk",
+        "sender": "IT Helpdesk <alerts@apex-support-portal.xyz>",
+        "subject": "Mandatory Security Update: Password expires in 4 hours",
+        "recipient": "employee@apexcorp.com",
+        "displayName": "IT Helpdesk",
+        "rawHeaders": "From: \"IT Helpdesk\" <alerts@apex-support-portal.xyz>\nReply-To: support@credential-drop.top\nReturn-Path: <bounces@bulk-mailer.xyz>\nAuthentication-Results: spf=fail; dkim=fail; dmarc=fail"
+      },
+      "emailAnalysis": {
+        "classification": "Critical Phishing Email",
+        "threatCategory": "Spearphishing — Credential Theft",
+        "authenticityAssessment": "High deception risk — sender identity and/or destination strongly conflict with claimed organization.",
+        "subject": "Mandatory Security Update: Password expires in 4 hours",
+        "senderAddress": "alerts@apex-support-portal.xyz",
+        "displayName": "IT Helpdesk",
+        "recipient": "employee@apexcorp.com",
+        "body": "Dear valued employee,\n\nYour ApexCorp corporate mailbox will expire today unless you confirm your login credentials. Kindly verify your password and keep your same password using our emergency SSO portal:\n\nhttps://apexcorp.sso-verify.xyz/auth/login\n\nFailure to respond urgently will result in your account being disabled.\n\nIT Helpdesk",
+        "rawHeaders": "From: \"IT Helpdesk\" <alerts@apex-support-portal.xyz>\nReply-To: support@credential-drop.top\nReturn-Path: <bounces@bulk-mailer.xyz>\nAuthentication-Results: spf=fail; dkim=fail; dmarc=fail",
+        "headerAuth": {
+          "spf": "fail",
+          "dkim": "fail",
+          "dmarc": "fail",
+          "replyToMismatch": true,
+          "returnPathMismatch": true,
+          "headersProvided": true,
+          "summary": "Header forensics flagged: SPF fail, DKIM fail, DMARC fail, Reply-To domain mismatch, Return-Path domain mismatch."
+        },
+        "senderBrandMismatch": {
+          "detected": true,
+          "claimedBrand": "ApexCorp IT",
+          "senderDomain": "apex-support-portal.xyz",
+          "explanation": "Email references ApexCorp IT but sender domain \"apex-support-portal.xyz\" does not match official domain(s) (apexcorp.com, apex-corp.io)."
+        },
+        "becIndicators": [],
+        "templateSimilarityScore": 91,
+        "extractedUrls": [
+          {
+            "rawUrl": "https://apexcorp.sso-verify.xyz/auth/login",
+            "normalizedUrl": "https://apexcorp.sso-verify.xyz/auth/login",
+            "parsedValid": true,
+            "protocol": "https:",
+            "hostname": "apexcorp.sso-verify.xyz",
+            "registeredDomain": "sso-verify.xyz",
+            "subdomains": [
+              "apexcorp"
+            ],
+            "subdomainDepth": 1,
+            "tld": "xyz",
+            "port": null,
+            "path": "/auth/login",
+            "query": "",
+            "hasIpAddress": false,
+            "hasPunycode": false,
+            "hasHomoglyphs": false,
+            "homoglyphChars": [],
+            "isShortener": false,
+            "hasEmbeddedCredentials": false,
+            "hasUnusualEncoding": false,
+            "usesSuspiciousPort": false,
+            "usesHttps": true,
+            "suspiciousQueryKeys": [],
+            "brandMatch": {
+              "brand": "ApexCorp IT",
+              "officialDomain": "apexcorp.com",
+              "similarity": 0.91,
+              "method": "brand keyword placement analysis",
+              "reason": "Hostname embeds \"apexcorp\" outside official registered domain \"apexcorp.com\" (registered domain is \"sso-verify.xyz\")."
+            },
+            "riskScore": 64,
+            "confidence": 90,
+            "tokenHighlights": [
+              {
+                "segment": "https://",
+                "role": "protocol",
+                "suspicious": false,
+                "note": "HTTPS encrypts transit only; it does not verify site legitimacy."
+              },
+              {
+                "segment": "apexcorp.",
+                "role": "subdomain",
+                "suspicious": true
+              },
+              {
+                "segment": "sso-verify",
+                "role": "domain",
+                "suspicious": true,
+                "note": "Hostname embeds \"apexcorp\" outside official registered domain \"apexcorp.com\" (registered domain is \"sso-verify.xyz\")."
+              },
+              {
+                "segment": ".xyz",
+                "role": "tld",
+                "suspicious": true,
+                "note": "Top-level domain .xyz is frequently abused in transient phishing infrastructure."
+              },
+              {
+                "segment": "/auth/login",
+                "role": "path",
+                "suspicious": true,
+                "note": "Sensitive action keywords in path: login, auth."
+              }
+            ],
+            "flags": [
+              "Potential impersonation of ApexCorp IT",
+              "High-abuse TLD (.xyz)",
+              "Credential/action path keywords (login, auth)"
+            ],
+            "reputationStatus": "unavailable_external_feed",
+            "reputationNote": "External threat reputation lookups (e.g., VirusTotal, PhishTank API) are not configured. Score reflects local static structural analysis only.",
+            "recommendedAction": "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+          }
+        ],
+        "tactics": [
+          "Email Authentication Failure",
+          "Reply-To Redirection",
+          "Sender / Brand Impersonation",
+          "Credential Harvesting",
+          "Fear & Access Threat",
+          "Artificial Urgency",
+          "Generic Phishing Template Pattern",
+          "Suspicious Embedded URL"
+        ],
+        "highlights": [
+          {
+            "start": 0,
+            "end": 20,
+            "text": "Dear valued employee",
+            "reason": "Uses generic mass-phishing salutations or credential-gated document wording.",
+            "category": "impersonation",
+            "severity": "moderate"
+          },
+          {
+            "start": 47,
+            "end": 66,
+            "text": "mailbox will expire",
+            "reason": "Threatens loss of account or mailbox access to induce unverified action.",
+            "category": "coercion",
+            "severity": "high"
+          },
+          {
+            "start": 84,
+            "end": 102,
+            "text": "confirm your login",
+            "reason": "Directs recipient to verify or re-enter corporate or personal login credentials.",
+            "category": "credentials",
+            "severity": "critical"
+          },
+          {
+            "start": 116,
+            "end": 129,
+            "text": "Kindly verify",
+            "reason": "Uses generic mass-phishing salutations or credential-gated document wording.",
+            "category": "impersonation",
+            "severity": "moderate"
+          },
+          {
+            "start": 148,
+            "end": 171,
+            "text": "keep your same password",
+            "reason": "Directs recipient to verify or re-enter corporate or personal login credentials.",
+            "category": "credentials",
+            "severity": "critical"
+          },
+          {
+            "start": 205,
+            "end": 247,
+            "text": "https://apexcorp.sso-verify.xyz/auth/login",
+            "reason": "Potential impersonation of ApexCorp IT; High-abuse TLD (.xyz); Credential/action path keywords (login, auth)",
+            "category": "url",
+            "severity": "high"
+          }
+        ],
+        "legitimateUrgencySignals": [],
+        "riskScore": 100,
+        "confidence": 94,
+        "recommendedAction": "Quarantine immediately. Do not click links, download attachments, or authorize financial transfers. Report to Security Operations."
+      },
+      "evidence": [
+        {
+          "id": "email-spf-fail",
+          "title": "SPF check FAIL",
+          "category": "headers",
+          "severity": "high",
+          "weight": 22,
+          "detected": "spf=fail",
+          "location": "Supplied email headers",
+          "whyItMatters": "The sending server IP was not authorized by the claimed domain’s SPF policy.",
+          "impact": "Increases spoofing likelihood."
+        },
+        {
+          "id": "email-dkim-fail",
+          "title": "DKIM cryptographic signature failed",
+          "category": "headers",
+          "severity": "high",
+          "weight": 20,
+          "detected": "dkim=fail",
+          "location": "Supplied email headers",
+          "whyItMatters": "Indicates message tampering or unauthorized signing domain.",
+          "impact": "High spoofing signal."
+        },
+        {
+          "id": "email-dmarc-fail",
+          "title": "DMARC policy verdict: FAIL",
+          "category": "headers",
+          "severity": "high",
+          "weight": 20,
+          "detected": "dmarc=fail",
+          "location": "Supplied email headers",
+          "whyItMatters": "Domain alignment checks failed between the sender header and authenticated mail origin.",
+          "impact": "Strong sender forgery signal."
+        },
+        {
+          "id": "email-replyto-mismatch",
+          "title": "Reply-To domain mismatches From domain",
+          "category": "headers",
+          "severity": "high",
+          "weight": 18,
+          "detected": "From domain: apex-support-portal.xyz",
+          "location": "Reply-To header",
+          "whyItMatters": "Replies are routed to a different organization or domain than the claimed sender.",
+          "impact": "Commonly used in BEC and credential interception."
+        },
+        {
+          "id": "email-returnpath-mismatch",
+          "title": "Return-Path domain mismatches From domain",
+          "category": "headers",
+          "severity": "moderate",
+          "weight": 14,
+          "detected": "From domain: apex-support-portal.xyz",
+          "location": "Return-Path header",
+          "whyItMatters": "Envelope sender does not match visible From address domain.",
+          "impact": "Moderate spoofing indicator."
+        },
+        {
+          "id": "email-brand-mismatch",
+          "title": "Sender domain mismatches ApexCorp IT",
+          "category": "impersonation",
+          "severity": "critical",
+          "weight": 26,
+          "detected": "alerts@apex-support-portal.xyz",
+          "location": "From / Display Name",
+          "whyItMatters": "Email references ApexCorp IT but sender domain \"apex-support-portal.xyz\" does not match official domain(s) (apexcorp.com, apex-corp.io).",
+          "impact": "Strong indicator of identity impersonation."
+        },
+        {
+          "id": "email-cred-harvest",
+          "title": "Credential Harvesting",
+          "category": "credentials",
+          "severity": "critical",
+          "weight": 30,
+          "detected": "confirm your login",
+          "location": "Email body",
+          "whyItMatters": "Directs recipient to verify or re-enter corporate or personal login credentials.",
+          "impact": "Added +30 raw risk signal toward Credential Harvesting."
+        },
+        {
+          "id": "email-coercion",
+          "title": "Fear & Access Threat",
+          "category": "linguistic",
+          "severity": "high",
+          "weight": 20,
+          "detected": "mailbox will expire",
+          "location": "Email body",
+          "whyItMatters": "Threatens loss of account or mailbox access to induce unverified action.",
+          "impact": "Added +20 raw risk signal toward Fear & Access Threat."
+        },
+        {
+          "id": "email-urgency",
+          "title": "Artificial Urgency",
+          "category": "linguistic",
+          "severity": "moderate",
+          "weight": 10,
+          "detected": "Mandatory Security Update: Password expires in 4 hours",
+          "location": "Email subject",
+          "whyItMatters": "Applies time pressure to reduce analyst or employee verification.",
+          "impact": "Added +10 raw risk signal toward Artificial Urgency."
+        },
+        {
+          "id": "email-template-lure",
+          "title": "Generic Phishing Template Pattern",
+          "category": "linguistic",
+          "severity": "moderate",
+          "weight": 14,
+          "detected": "Dear valued employee",
+          "location": "Email body",
+          "whyItMatters": "Uses generic mass-phishing salutations or credential-gated document wording.",
+          "impact": "Added +14 raw risk signal toward Generic Phishing Template Pattern."
+        },
+        {
+          "id": "email-url-sso-verify.xyz",
+          "title": "Suspicious embedded link (apexcorp.sso-verify.xyz)",
+          "category": "url",
+          "severity": "high",
+          "weight": 29,
+          "detected": "https://apexcorp.sso-verify.xyz/auth/login",
+          "location": "Embedded URL in body",
+          "whyItMatters": "Hostname embeds \"apexcorp\" outside official registered domain \"apexcorp.com\" (registered domain is \"sso-verify.xyz\"). Detected via brand keyword placement analysis.",
+          "impact": "Embedded URL scored 64/100 and elevated email risk."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 98,
+          "weight": 18,
+          "weightedContribution": 18
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 100,
+          "weight": 24,
+          "weightedContribution": 24
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 58,
+          "weight": 22,
+          "weightedContribution": 13
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 75,
+          "weight": 18,
+          "weightedContribution": 14
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-F744B475",
+        "tactics": [
+          "Email Authentication Failure",
+          "Reply-To Redirection",
+          "Sender / Brand Impersonation",
+          "Credential Harvesting",
+          "Fear & Access Threat",
+          "Artificial Urgency",
+          "Generic Phishing Template Pattern",
+          "Suspicious Embedded URL"
+        ],
+        "impersonatedBrands": [
+          "ApexCorp IT"
+        ],
+        "urlProfile": [
+          "Potential impersonation of ApexCorp IT",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (login, auth)"
+        ],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Credential Harvesting"
+        ],
+        "linguisticFeatures": [
+          "Fear & Access Threat",
+          "Artificial Urgency",
+          "Generic Phishing Template Pattern"
+        ],
+        "channelStructure": "email",
+        "signatureTokens": [
+          "brand:apexcorp it",
+          "cred:credential harvesting",
+          "tactic:artificial urgency",
+          "tactic:credential harvesting",
+          "tactic:email authentication failure",
+          "tactic:fear & access threat",
+          "tactic:generic phishing template pattern",
+          "tactic:reply-to redirection",
+          "tactic:sender / brand impersonation",
+          "tactic:suspicious embedded url",
+          "url:credential/action path keywo",
+          "url:high-abuse tld (.xyz)",
+          "url:potential impersonation of a"
+        ]
+      },
+      "fingerprintMatches": [
+        {
+          "targetInvestigationId": "INV-1007",
+          "targetTitle": "Standalone ApexCorp SSO Phishing URL",
+          "targetFingerprintId": "DDF-BC8CF72F",
+          "similarityScore": 64,
+          "sharedIndicators": [
+            "Shared domain(s): sso-verify.xyz",
+            "Impersonated brand: ApexCorp IT"
+          ],
+          "distinctIndicators": [
+            "Different channels (EMAIL vs URL)",
+            "Only in source: Email Authentication Failure",
+            "Only in source: Reply-To Redirection",
+            "Only in match: Potential impersonation of ApexCorp IT",
+            "Only in match: High-abuse TLD (.xyz)"
+          ],
+          "explanation": "Deception fingerprints align at 64% based on 2 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        },
+        {
+          "targetInvestigationId": "INV-1004",
+          "targetTitle": "Northstar Bank Account Verification Email",
+          "targetFingerprintId": "DDF-EB7E937D",
+          "similarityScore": 52,
+          "sharedIndicators": [
+            "Tactic: Email Authentication Failure",
+            "Tactic: Reply-To Redirection",
+            "Tactic: Sender / Brand Impersonation",
+            "Tactic: Credential Harvesting",
+            "Tactic: Artificial Urgency",
+            "Tactic: Generic Phishing Template Pattern",
+            "Tactic: Suspicious Embedded URL"
+          ],
+          "distinctIndicators": [
+            "Only in source: Fear & Access Threat"
+          ],
+          "explanation": "Deception fingerprints align at 52% based on 7 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        }
+      ],
+      "extractedDomains": [
+        "sso-verify.xyz",
+        "apex-support-portal.xyz"
+      ],
+      "impersonatedBrands": [
+        "ApexCorp IT"
+      ],
+      "senderIdentities": [
+        "alerts@apex-support-portal.xyz"
+      ],
+      "correlatedInvestigationIds": [
+        "INV-1007"
+      ],
+      "campaignId": "CMP-002",
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as EMAIL and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 8,
+          "detail": "Extracted 2 domain(s), 1 brand indicator(s), and 8 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Email Authentication Failure, Reply-To Redirection, Sender / Brand Impersonation."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "Critical Phishing Email (baseline severity 100/100, confidence 94%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 11 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-F744B475."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1003",
+      "title": "Deceptive PayPal Subdomain Lookalike",
+      "channel": "url",
+      "submittedAt": "2026-12-26T14:27:37.497Z",
+      "updatedAt": "2026-12-26T14:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 3 — Deceptive URL Structure",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "Critical Malicious-Structure URL",
+      "threatCategory": "Brand Spoofing URL",
+      "riskScore": 89,
+      "riskLevel": "critical",
+      "confidence": 94,
+      "insufficientEvidence": false,
+      "summary": "Critical Malicious-Structure URL. Scored 89/100 risk with 94% confidence based on 5 threat indicator(s).",
+      "recommendedActions": [
+        "Do NOT open or enter credentials. Block the domain at secure web gateways and notify affected users."
+      ],
+      "originalPayload": {
+        "url": "https://www.paypal.com.paypa1-security-check.top/signin/verify?redirect=account&token=98421&next=%2Fwallet%2Fconfirm"
+      },
+      "urlAnalysis": {
+        "rawUrl": "https://www.paypal.com.paypa1-security-check.top/signin/verify?redirect=account&token=98421&next=%2Fwallet%2Fconfirm",
+        "normalizedUrl": "https://www.paypal.com.paypa1-security-check.top/signin/verify?redirect=account&token=98421&next=%2Fwallet%2Fconfirm",
+        "parsedValid": true,
+        "protocol": "https:",
+        "hostname": "www.paypal.com.paypa1-security-check.top",
+        "registeredDomain": "paypa1-security-check.top",
+        "subdomains": [
+          "www",
+          "paypal",
+          "com"
+        ],
+        "subdomainDepth": 3,
+        "tld": "top",
+        "port": null,
+        "path": "/signin/verify",
+        "query": "?redirect=account&token=98421&next=%2Fwallet%2Fconfirm",
+        "hasIpAddress": false,
+        "hasPunycode": false,
+        "hasHomoglyphs": false,
+        "homoglyphChars": [],
+        "isShortener": false,
+        "hasEmbeddedCredentials": false,
+        "hasUnusualEncoding": false,
+        "usesSuspiciousPort": false,
+        "usesHttps": true,
+        "suspiciousQueryKeys": [
+          "redirect",
+          "token",
+          "next"
+        ],
+        "brandMatch": {
+          "brand": "PayPal",
+          "officialDomain": "paypal.com",
+          "similarity": 0.91,
+          "method": "brand keyword placement analysis",
+          "reason": "Hostname embeds \"paypal\" outside official registered domain \"paypal.com\" (registered domain is \"paypa1-security-check.top\")."
+        },
+        "riskScore": 100,
+        "confidence": 94,
+        "tokenHighlights": [
+          {
+            "segment": "https://",
+            "role": "protocol",
+            "suspicious": false,
+            "note": "HTTPS encrypts transit only; it does not verify site legitimacy."
+          },
+          {
+            "segment": "www.paypal.com.",
+            "role": "subdomain",
+            "suspicious": true,
+            "note": "Excessive subdomain depth (3 levels)."
+          },
+          {
+            "segment": "paypa1-security-check",
+            "role": "domain",
+            "suspicious": true,
+            "note": "Hostname embeds \"paypal\" outside official registered domain \"paypal.com\" (registered domain is \"paypa1-security-check.top\")."
+          },
+          {
+            "segment": ".top",
+            "role": "tld",
+            "suspicious": true,
+            "note": "Top-level domain .top is frequently abused in transient phishing infrastructure."
+          },
+          {
+            "segment": "/signin/verify",
+            "role": "path",
+            "suspicious": true,
+            "note": "Sensitive action keywords in path: signin, verify."
+          },
+          {
+            "segment": "?redirect=account&token=98421&next=%2Fwallet%2Fconfirm",
+            "role": "query",
+            "suspicious": true,
+            "note": "Suspicious query parameters: redirect, token, next."
+          }
+        ],
+        "flags": [
+          "Potential impersonation of PayPal",
+          "Excessive subdomain depth (3)",
+          "High-abuse TLD (.top)",
+          "Credential/action path keywords (signin, verify)",
+          "Sensitive query parameters (redirect, token, next)",
+          "Multiple hyphens in registered domain (2)"
+        ],
+        "reputationStatus": "unavailable_external_feed",
+        "reputationNote": "External threat reputation lookups (e.g., VirusTotal, PhishTank API) are not configured. Score reflects local static structural analysis only.",
+        "recommendedAction": "Do NOT open or enter credentials. Block the domain at secure web gateways and notify affected users."
+      },
+      "evidence": [
+        {
+          "id": "url-brand-spoof",
+          "title": "Possible PayPal brand impersonation",
+          "category": "impersonation",
+          "severity": "critical",
+          "weight": 36,
+          "detected": "paypa1-security-check.top",
+          "location": "Hostname / registered domain",
+          "whyItMatters": "Hostname embeds \"paypal\" outside official registered domain \"paypal.com\" (registered domain is \"paypa1-security-check.top\"). Detected via brand keyword placement analysis.",
+          "impact": "Major indicator of phishing or lookalike spoofing."
+        },
+        {
+          "id": "url-subdomain-depth",
+          "title": "Deep subdomain nesting",
+          "category": "url",
+          "severity": "moderate",
+          "weight": 18,
+          "detected": "www.paypal.com",
+          "location": "Subdomain prefix",
+          "whyItMatters": "Deep subdomains push the actual registered domain off-screen on mobile devices.",
+          "impact": "Raised deceptive-structure risk."
+        },
+        {
+          "id": "url-tld",
+          "title": "Elevated-risk top-level domain (.top)",
+          "category": "url",
+          "severity": "low",
+          "weight": 12,
+          "detected": ".top",
+          "location": "Domain suffix",
+          "whyItMatters": "Low-cost, loosely policed TLDs are disproportionately used in short-lived phishing campaigns.",
+          "impact": "Contributed minor risk weight; not conclusive on its own."
+        },
+        {
+          "id": "url-path-keywords",
+          "title": "Sensitive authentication keywords in URL path",
+          "category": "credentials",
+          "severity": "moderate",
+          "weight": 16,
+          "detected": "/signin/verify",
+          "location": "URL path",
+          "whyItMatters": "Authentication or verification terms paired with suspicious domain traits indicate a likely credential-harvesting lure.",
+          "impact": "Corroborated suspicious domain structure."
+        },
+        {
+          "id": "url-query-keys",
+          "title": "Suspicious query parameters",
+          "category": "url",
+          "severity": "low",
+          "weight": 10,
+          "detected": "redirect, token, next",
+          "location": "URL query string",
+          "whyItMatters": "Parameters referencing redirect targets, tokens, or logins can facilitate phishing redirects or session lures.",
+          "impact": "Minor increase in structural risk."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 0,
+          "weight": 18,
+          "weightedContribution": 0
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 80,
+          "weight": 24,
+          "weightedContribution": 19
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 80,
+          "weight": 22,
+          "weightedContribution": 18
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 40,
+          "weight": 18,
+          "weightedContribution": 7
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-A92CFCE9",
+        "tactics": [
+          "Potential impersonation of PayPal",
+          "Excessive subdomain depth (3)",
+          "High-abuse TLD (.top)",
+          "Credential/action path keywords (signin, verify)"
+        ],
+        "impersonatedBrands": [
+          "PayPal"
+        ],
+        "urlProfile": [
+          "Potential impersonation of PayPal",
+          "Excessive subdomain depth (3)",
+          "High-abuse TLD (.top)",
+          "Credential/action path keywords (signin, verify)",
+          "Sensitive query parameters (redirect, token, next)",
+          "Multiple hyphens in registered domain (2)"
+        ],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Sensitive authentication keywords in URL path"
+        ],
+        "linguisticFeatures": [],
+        "channelStructure": "url",
+        "signatureTokens": [
+          "brand:paypal",
+          "cred:sensitive authentication keywords in url path",
+          "tactic:credential/action path keywords (signin, verify)",
+          "tactic:excessive subdomain depth (3)",
+          "tactic:high-abuse tld (.top)",
+          "tactic:potential impersonation of paypal",
+          "url:credential/action path keywo",
+          "url:excessive subdomain depth (3",
+          "url:high-abuse tld (.top)",
+          "url:multiple hyphens in register",
+          "url:potential impersonation of p",
+          "url:sensitive query parameters ("
+        ]
+      },
+      "fingerprintMatches": [],
+      "extractedDomains": [
+        "paypa1-security-check.top"
+      ],
+      "impersonatedBrands": [
+        "PayPal"
+      ],
+      "senderIdentities": [],
+      "correlatedInvestigationIds": [],
+      "campaignId": null,
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as URL and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 8,
+          "detail": "Extracted 1 domain(s), 1 brand indicator(s), and 4 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Potential impersonation of PayPal, Excessive subdomain depth (3), High-abuse TLD (.top)."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "Critical Malicious-Structure URL (baseline severity 100/100, confidence 94%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 5 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-A92CFCE9."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1004",
+      "title": "Northstar Bank Account Verification Email",
+      "channel": "email",
+      "submittedAt": "2026-12-27T09:27:37.497Z",
+      "updatedAt": "2026-12-27T09:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 4 — Coordinated Campaign Email",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "Critical Phishing Email",
+      "threatCategory": "Spearphishing — Credential Theft",
+      "riskScore": 98,
+      "riskLevel": "critical",
+      "confidence": 94,
+      "insufficientEvidence": false,
+      "summary": "Critical Phishing Email. Scored 98/100 risk with 94% confidence based on 8 threat indicator(s).",
+      "recommendedActions": [
+        "Quarantine immediately. Do not click links, download attachments, or authorize financial transfers. Report to Security Operations."
+      ],
+      "originalPayload": {
+        "text": "Dear valued customer,\n\nYour Northstar Bank account has been temporarily locked following an unverified transfer request. Sign in to avoid permanent suspension within 24 hours:\n\nhttps://northstar-verify-login.xyz/auth/confirm?session=8172\n\nKindly verify your account details and security code immediately.\n\nNorthstar Security Team",
+        "sender": "Northstar Security <verify@northstar-online-alerts.info>",
+        "subject": "Account suspended — immediate verification required",
+        "recipient": "customer@example.org",
+        "displayName": "Northstar Security",
+        "rawHeaders": "From: \"Northstar Security\" <verify@northstar-online-alerts.info>\nReply-To: desk@northstar-verify-login.xyz\nAuthentication-Results: spf=softfail; dkim=none; dmarc=fail"
+      },
+      "emailAnalysis": {
+        "classification": "Critical Phishing Email",
+        "threatCategory": "Spearphishing — Credential Theft",
+        "authenticityAssessment": "High deception risk — sender identity and/or destination strongly conflict with claimed organization.",
+        "subject": "Account suspended — immediate verification required",
+        "senderAddress": "verify@northstar-online-alerts.info",
+        "displayName": "Northstar Security",
+        "recipient": "customer@example.org",
+        "body": "Dear valued customer,\n\nYour Northstar Bank account has been temporarily locked following an unverified transfer request. Sign in to avoid permanent suspension within 24 hours:\n\nhttps://northstar-verify-login.xyz/auth/confirm?session=8172\n\nKindly verify your account details and security code immediately.\n\nNorthstar Security Team",
+        "rawHeaders": "From: \"Northstar Security\" <verify@northstar-online-alerts.info>\nReply-To: desk@northstar-verify-login.xyz\nAuthentication-Results: spf=softfail; dkim=none; dmarc=fail",
+        "headerAuth": {
+          "spf": "softfail",
+          "dkim": "none",
+          "dmarc": "fail",
+          "replyToMismatch": true,
+          "returnPathMismatch": null,
+          "headersProvided": true,
+          "summary": "Header forensics flagged: SPF softfail, DMARC fail, Reply-To domain mismatch."
+        },
+        "senderBrandMismatch": {
+          "detected": true,
+          "claimedBrand": "Northstar Bank",
+          "senderDomain": "northstar-online-alerts.info",
+          "explanation": "Email references Northstar Bank but sender domain \"northstar-online-alerts.info\" does not match official domain(s) (northstarbank.com, northstar-online.com)."
+        },
+        "becIndicators": [],
+        "templateSimilarityScore": 91,
+        "extractedUrls": [
+          {
+            "rawUrl": "https://northstar-verify-login.xyz/auth/confirm?session=8172",
+            "normalizedUrl": "https://northstar-verify-login.xyz/auth/confirm?session=8172",
+            "parsedValid": true,
+            "protocol": "https:",
+            "hostname": "northstar-verify-login.xyz",
+            "registeredDomain": "northstar-verify-login.xyz",
+            "subdomains": [],
+            "subdomainDepth": 0,
+            "tld": "xyz",
+            "port": null,
+            "path": "/auth/confirm",
+            "query": "?session=8172",
+            "hasIpAddress": false,
+            "hasPunycode": false,
+            "hasHomoglyphs": false,
+            "homoglyphChars": [],
+            "isShortener": false,
+            "hasEmbeddedCredentials": false,
+            "hasUnusualEncoding": false,
+            "usesSuspiciousPort": false,
+            "usesHttps": true,
+            "suspiciousQueryKeys": [
+              "session"
+            ],
+            "brandMatch": {
+              "brand": "Northstar Bank",
+              "officialDomain": "northstarbank.com",
+              "similarity": 0.82,
+              "method": "brand keyword placement analysis",
+              "reason": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\"."
+            },
+            "riskScore": 74,
+            "confidence": 94,
+            "tokenHighlights": [
+              {
+                "segment": "https://",
+                "role": "protocol",
+                "suspicious": false,
+                "note": "HTTPS encrypts transit only; it does not verify site legitimacy."
+              },
+              {
+                "segment": "northstar-verify-login",
+                "role": "domain",
+                "suspicious": true,
+                "note": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\"."
+              },
+              {
+                "segment": ".xyz",
+                "role": "tld",
+                "suspicious": true,
+                "note": "Top-level domain .xyz is frequently abused in transient phishing infrastructure."
+              },
+              {
+                "segment": "/auth/confirm",
+                "role": "path",
+                "suspicious": true,
+                "note": "Sensitive action keywords in path: auth, confirm."
+              },
+              {
+                "segment": "?session=8172",
+                "role": "query",
+                "suspicious": true,
+                "note": "Suspicious query parameters: session."
+              }
+            ],
+            "flags": [
+              "Potential impersonation of Northstar Bank",
+              "High-abuse TLD (.xyz)",
+              "Credential/action path keywords (auth, confirm)",
+              "Sensitive query parameters (session)",
+              "Multiple hyphens in registered domain (2)"
+            ],
+            "reputationStatus": "unavailable_external_feed",
+            "reputationNote": "External threat reputation lookups (e.g., VirusTotal, PhishTank API) are not configured. Score reflects local static structural analysis only.",
+            "recommendedAction": "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+          }
+        ],
+        "tactics": [
+          "Email Authentication Failure",
+          "Reply-To Redirection",
+          "Sender / Brand Impersonation",
+          "Credential Harvesting",
+          "Artificial Urgency",
+          "Generic Phishing Template Pattern",
+          "Suspicious Embedded URL"
+        ],
+        "highlights": [
+          {
+            "start": 0,
+            "end": 20,
+            "text": "Dear valued customer",
+            "reason": "Uses generic mass-phishing salutations or credential-gated document wording.",
+            "category": "impersonation",
+            "severity": "moderate"
+          },
+          {
+            "start": 121,
+            "end": 137,
+            "text": "Sign in to avoid",
+            "reason": "Directs recipient to verify or re-enter corporate or personal login credentials.",
+            "category": "credentials",
+            "severity": "critical"
+          },
+          {
+            "start": 159,
+            "end": 174,
+            "text": "within 24 hours",
+            "reason": "Applies time pressure to reduce analyst or employee verification.",
+            "category": "urgency",
+            "severity": "moderate"
+          },
+          {
+            "start": 177,
+            "end": 237,
+            "text": "https://northstar-verify-login.xyz/auth/confirm?session=8172",
+            "reason": "Potential impersonation of Northstar Bank; High-abuse TLD (.xyz); Credential/action path keywords (auth, confirm); Sensitive query parameters (session); Multiple hyphens in registered domain (2)",
+            "category": "url",
+            "severity": "high"
+          },
+          {
+            "start": 239,
+            "end": 252,
+            "text": "Kindly verify",
+            "reason": "Uses generic mass-phishing salutations or credential-gated document wording.",
+            "category": "impersonation",
+            "severity": "moderate"
+          }
+        ],
+        "legitimateUrgencySignals": [],
+        "riskScore": 100,
+        "confidence": 94,
+        "recommendedAction": "Quarantine immediately. Do not click links, download attachments, or authorize financial transfers. Report to Security Operations."
+      },
+      "evidence": [
+        {
+          "id": "email-spf-fail",
+          "title": "SPF check SOFTFAIL",
+          "category": "headers",
+          "severity": "moderate",
+          "weight": 12,
+          "detected": "spf=softfail",
+          "location": "Supplied email headers",
+          "whyItMatters": "The sending server IP was not authorized by the claimed domain’s SPF policy.",
+          "impact": "Increases spoofing likelihood."
+        },
+        {
+          "id": "email-dmarc-fail",
+          "title": "DMARC policy verdict: FAIL",
+          "category": "headers",
+          "severity": "high",
+          "weight": 20,
+          "detected": "dmarc=fail",
+          "location": "Supplied email headers",
+          "whyItMatters": "Domain alignment checks failed between the sender header and authenticated mail origin.",
+          "impact": "Strong sender forgery signal."
+        },
+        {
+          "id": "email-replyto-mismatch",
+          "title": "Reply-To domain mismatches From domain",
+          "category": "headers",
+          "severity": "high",
+          "weight": 18,
+          "detected": "From domain: northstar-online-alerts.info",
+          "location": "Reply-To header",
+          "whyItMatters": "Replies are routed to a different organization or domain than the claimed sender.",
+          "impact": "Commonly used in BEC and credential interception."
+        },
+        {
+          "id": "email-brand-mismatch",
+          "title": "Sender domain mismatches Northstar Bank",
+          "category": "impersonation",
+          "severity": "critical",
+          "weight": 26,
+          "detected": "verify@northstar-online-alerts.info",
+          "location": "From / Display Name",
+          "whyItMatters": "Email references Northstar Bank but sender domain \"northstar-online-alerts.info\" does not match official domain(s) (northstarbank.com, northstar-online.com).",
+          "impact": "Strong indicator of identity impersonation."
+        },
+        {
+          "id": "email-cred-harvest",
+          "title": "Credential Harvesting",
+          "category": "credentials",
+          "severity": "critical",
+          "weight": 30,
+          "detected": "Sign in to avoid",
+          "location": "Email body",
+          "whyItMatters": "Directs recipient to verify or re-enter corporate or personal login credentials.",
+          "impact": "Added +30 raw risk signal toward Credential Harvesting."
+        },
+        {
+          "id": "email-urgency",
+          "title": "Artificial Urgency",
+          "category": "linguistic",
+          "severity": "moderate",
+          "weight": 10,
+          "detected": "within 24 hours",
+          "location": "Email body",
+          "whyItMatters": "Applies time pressure to reduce analyst or employee verification.",
+          "impact": "Added +10 raw risk signal toward Artificial Urgency."
+        },
+        {
+          "id": "email-template-lure",
+          "title": "Generic Phishing Template Pattern",
+          "category": "linguistic",
+          "severity": "moderate",
+          "weight": 14,
+          "detected": "Dear valued customer",
+          "location": "Email body",
+          "whyItMatters": "Uses generic mass-phishing salutations or credential-gated document wording.",
+          "impact": "Added +14 raw risk signal toward Generic Phishing Template Pattern."
+        },
+        {
+          "id": "email-url-northstar-verify-login.xyz",
+          "title": "Suspicious embedded link (northstar-verify-login.xyz)",
+          "category": "url",
+          "severity": "high",
+          "weight": 33,
+          "detected": "https://northstar-verify-login.xyz/auth/confirm?session=8172",
+          "location": "Embedded URL in body",
+          "whyItMatters": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\". Detected via brand keyword placement analysis.",
+          "impact": "Embedded URL scored 74/100 and elevated email risk."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 53,
+          "weight": 18,
+          "weightedContribution": 10
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 100,
+          "weight": 24,
+          "weightedContribution": 24
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 66,
+          "weight": 22,
+          "weightedContribution": 15
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 75,
+          "weight": 18,
+          "weightedContribution": 14
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-EB7E937D",
+        "tactics": [
+          "Email Authentication Failure",
+          "Reply-To Redirection",
+          "Sender / Brand Impersonation",
+          "Credential Harvesting",
+          "Artificial Urgency",
+          "Generic Phishing Template Pattern",
+          "Suspicious Embedded URL"
+        ],
+        "impersonatedBrands": [
+          "Northstar Bank"
+        ],
+        "urlProfile": [
+          "Potential impersonation of Northstar Bank",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (auth, confirm)",
+          "Sensitive query parameters (session)",
+          "Multiple hyphens in registered domain (2)"
+        ],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Credential Harvesting"
+        ],
+        "linguisticFeatures": [
+          "Artificial Urgency",
+          "Generic Phishing Template Pattern"
+        ],
+        "channelStructure": "email",
+        "signatureTokens": [
+          "brand:northstar bank",
+          "cred:credential harvesting",
+          "tactic:artificial urgency",
+          "tactic:credential harvesting",
+          "tactic:email authentication failure",
+          "tactic:generic phishing template pattern",
+          "tactic:reply-to redirection",
+          "tactic:sender / brand impersonation",
+          "tactic:suspicious embedded url",
+          "url:credential/action path keywo",
+          "url:high-abuse tld (.xyz)",
+          "url:multiple hyphens in register",
+          "url:potential impersonation of n",
+          "url:sensitive query parameters ("
+        ]
+      },
+      "fingerprintMatches": [
+        {
+          "targetInvestigationId": "INV-1001",
+          "targetTitle": "Northstar Bank OTP Suspension SMS",
+          "targetFingerprintId": "DDF-0AEA059A",
+          "similarityScore": 91,
+          "sharedIndicators": [
+            "Shared domain(s): northstar-verify-login.xyz",
+            "Impersonated brand: Northstar Bank",
+            "Tactic: Credential Harvesting",
+            "Tactic: Artificial Urgency"
+          ],
+          "distinctIndicators": [
+            "Different channels (EMAIL vs MESSAGE)",
+            "Only in source: Email Authentication Failure",
+            "Only in source: Reply-To Redirection",
+            "Only in match: Fear & Coercion",
+            "Only in match: Deceptive Account Verification"
+          ],
+          "explanation": "Deception fingerprints align at 91% based on 4 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        },
+        {
+          "targetInvestigationId": "INV-1005",
+          "targetTitle": "Standalone Northstar Campaign URL",
+          "targetFingerprintId": "DDF-23F4C5C3",
+          "similarityScore": 69,
+          "sharedIndicators": [
+            "Shared domain(s): northstar-verify-login.xyz",
+            "Impersonated brand: Northstar Bank"
+          ],
+          "distinctIndicators": [
+            "Different channels (EMAIL vs URL)",
+            "Only in source: Email Authentication Failure",
+            "Only in source: Reply-To Redirection",
+            "Only in match: Potential impersonation of Northstar Bank",
+            "Only in match: High-abuse TLD (.xyz)"
+          ],
+          "explanation": "Deception fingerprints align at 69% based on 2 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        },
+        {
+          "targetInvestigationId": "INV-1002",
+          "targetTitle": "ApexCorp IT Mandatory Password Reset",
+          "targetFingerprintId": "DDF-F744B475",
+          "similarityScore": 52,
+          "sharedIndicators": [
+            "Tactic: Email Authentication Failure",
+            "Tactic: Reply-To Redirection",
+            "Tactic: Sender / Brand Impersonation",
+            "Tactic: Credential Harvesting",
+            "Tactic: Artificial Urgency",
+            "Tactic: Generic Phishing Template Pattern",
+            "Tactic: Suspicious Embedded URL"
+          ],
+          "distinctIndicators": [
+            "Only in match: Fear & Access Threat"
+          ],
+          "explanation": "Deception fingerprints align at 52% based on 7 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        }
+      ],
+      "extractedDomains": [
+        "northstar-verify-login.xyz",
+        "northstar-online-alerts.info"
+      ],
+      "impersonatedBrands": [
+        "Northstar Bank"
+      ],
+      "senderIdentities": [
+        "verify@northstar-online-alerts.info"
+      ],
+      "correlatedInvestigationIds": [
+        "INV-1001",
+        "INV-1005"
+      ],
+      "campaignId": "CMP-001",
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as EMAIL and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 12,
+          "detail": "Extracted 2 domain(s), 1 brand indicator(s), and 7 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Email Authentication Failure, Reply-To Redirection, Sender / Brand Impersonation."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "Critical Phishing Email (baseline severity 100/100, confidence 94%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 8 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-EB7E937D."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1005",
+      "title": "Standalone Northstar Campaign URL",
+      "channel": "url",
+      "submittedAt": "2026-12-27T13:27:37.497Z",
+      "updatedAt": "2026-12-27T13:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 4 — Coordinated Campaign URL",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "High-Risk Suspicious URL",
+      "threatCategory": "Brand Spoofing URL",
+      "riskScore": 65,
+      "riskLevel": "high",
+      "confidence": 94,
+      "insufficientEvidence": false,
+      "summary": "High-Risk Suspicious URL. Scored 65/100 risk with 94% confidence based on 4 threat indicator(s).",
+      "recommendedActions": [
+        "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+      ],
+      "originalPayload": {
+        "url": "https://northstar-verify-login.xyz/secure/otp?ref=sms-alert&account=verify"
+      },
+      "urlAnalysis": {
+        "rawUrl": "https://northstar-verify-login.xyz/secure/otp?ref=sms-alert&account=verify",
+        "normalizedUrl": "https://northstar-verify-login.xyz/secure/otp?ref=sms-alert&account=verify",
+        "parsedValid": true,
+        "protocol": "https:",
+        "hostname": "northstar-verify-login.xyz",
+        "registeredDomain": "northstar-verify-login.xyz",
+        "subdomains": [],
+        "subdomainDepth": 0,
+        "tld": "xyz",
+        "port": null,
+        "path": "/secure/otp",
+        "query": "?ref=sms-alert&account=verify",
+        "hasIpAddress": false,
+        "hasPunycode": false,
+        "hasHomoglyphs": false,
+        "homoglyphChars": [],
+        "isShortener": false,
+        "hasEmbeddedCredentials": false,
+        "hasUnusualEncoding": false,
+        "usesSuspiciousPort": false,
+        "usesHttps": true,
+        "suspiciousQueryKeys": [
+          "account"
+        ],
+        "brandMatch": {
+          "brand": "Northstar Bank",
+          "officialDomain": "northstarbank.com",
+          "similarity": 0.82,
+          "method": "brand keyword placement analysis",
+          "reason": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\"."
+        },
+        "riskScore": 74,
+        "confidence": 94,
+        "tokenHighlights": [
+          {
+            "segment": "https://",
+            "role": "protocol",
+            "suspicious": false,
+            "note": "HTTPS encrypts transit only; it does not verify site legitimacy."
+          },
+          {
+            "segment": "northstar-verify-login",
+            "role": "domain",
+            "suspicious": true,
+            "note": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\"."
+          },
+          {
+            "segment": ".xyz",
+            "role": "tld",
+            "suspicious": true,
+            "note": "Top-level domain .xyz is frequently abused in transient phishing infrastructure."
+          },
+          {
+            "segment": "/secure/otp",
+            "role": "path",
+            "suspicious": true,
+            "note": "Sensitive action keywords in path: secure, otp."
+          },
+          {
+            "segment": "?ref=sms-alert&account=verify",
+            "role": "query",
+            "suspicious": true,
+            "note": "Suspicious query parameters: account."
+          }
+        ],
+        "flags": [
+          "Potential impersonation of Northstar Bank",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (secure, otp)",
+          "Sensitive query parameters (account)",
+          "Multiple hyphens in registered domain (2)"
+        ],
+        "reputationStatus": "unavailable_external_feed",
+        "reputationNote": "External threat reputation lookups (e.g., VirusTotal, PhishTank API) are not configured. Score reflects local static structural analysis only.",
+        "recommendedAction": "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+      },
+      "evidence": [
+        {
+          "id": "url-brand-spoof",
+          "title": "Possible Northstar Bank brand impersonation",
+          "category": "impersonation",
+          "severity": "high",
+          "weight": 26,
+          "detected": "northstar-verify-login.xyz",
+          "location": "Hostname / registered domain",
+          "whyItMatters": "Domain contains brand keyword associated with Northstar Bank while registered under unofficial \"northstar-verify-login.xyz\". Detected via brand keyword placement analysis.",
+          "impact": "Major indicator of phishing or lookalike spoofing."
+        },
+        {
+          "id": "url-tld",
+          "title": "Elevated-risk top-level domain (.xyz)",
+          "category": "url",
+          "severity": "low",
+          "weight": 12,
+          "detected": ".xyz",
+          "location": "Domain suffix",
+          "whyItMatters": "Low-cost, loosely policed TLDs are disproportionately used in short-lived phishing campaigns.",
+          "impact": "Contributed minor risk weight; not conclusive on its own."
+        },
+        {
+          "id": "url-path-keywords",
+          "title": "Sensitive authentication keywords in URL path",
+          "category": "credentials",
+          "severity": "moderate",
+          "weight": 16,
+          "detected": "/secure/otp",
+          "location": "URL path",
+          "whyItMatters": "Authentication or verification terms paired with suspicious domain traits indicate a likely credential-harvesting lure.",
+          "impact": "Corroborated suspicious domain structure."
+        },
+        {
+          "id": "url-query-keys",
+          "title": "Suspicious query parameters",
+          "category": "url",
+          "severity": "low",
+          "weight": 10,
+          "detected": "account",
+          "location": "URL query string",
+          "whyItMatters": "Parameters referencing redirect targets, tokens, or logins can facilitate phishing redirects or session lures.",
+          "impact": "Minor increase in structural risk."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 0,
+          "weight": 18,
+          "weightedContribution": 0
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 58,
+          "weight": 24,
+          "weightedContribution": 14
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 44,
+          "weight": 22,
+          "weightedContribution": 10
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 40,
+          "weight": 18,
+          "weightedContribution": 7
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-23F4C5C3",
+        "tactics": [
+          "Potential impersonation of Northstar Bank",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (secure, otp)",
+          "Sensitive query parameters (account)"
+        ],
+        "impersonatedBrands": [
+          "Northstar Bank"
+        ],
+        "urlProfile": [
+          "Potential impersonation of Northstar Bank",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (secure, otp)",
+          "Sensitive query parameters (account)",
+          "Multiple hyphens in registered domain (2)"
+        ],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Sensitive authentication keywords in URL path"
+        ],
+        "linguisticFeatures": [],
+        "channelStructure": "url",
+        "signatureTokens": [
+          "brand:northstar bank",
+          "cred:sensitive authentication keywords in url path",
+          "tactic:credential/action path keywords (secure, otp)",
+          "tactic:high-abuse tld (.xyz)",
+          "tactic:potential impersonation of northstar bank",
+          "tactic:sensitive query parameters (account)",
+          "url:credential/action path keywo",
+          "url:high-abuse tld (.xyz)",
+          "url:multiple hyphens in register",
+          "url:potential impersonation of n",
+          "url:sensitive query parameters ("
+        ]
+      },
+      "fingerprintMatches": [
+        {
+          "targetInvestigationId": "INV-1004",
+          "targetTitle": "Northstar Bank Account Verification Email",
+          "targetFingerprintId": "DDF-EB7E937D",
+          "similarityScore": 69,
+          "sharedIndicators": [
+            "Shared domain(s): northstar-verify-login.xyz",
+            "Impersonated brand: Northstar Bank"
+          ],
+          "distinctIndicators": [
+            "Different channels (URL vs EMAIL)",
+            "Only in source: Potential impersonation of Northstar Bank",
+            "Only in source: High-abuse TLD (.xyz)",
+            "Only in match: Email Authentication Failure",
+            "Only in match: Reply-To Redirection"
+          ],
+          "explanation": "Deception fingerprints align at 69% based on 2 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        },
+        {
+          "targetInvestigationId": "INV-1001",
+          "targetTitle": "Northstar Bank OTP Suspension SMS",
+          "targetFingerprintId": "DDF-0AEA059A",
+          "similarityScore": 66,
+          "sharedIndicators": [
+            "Shared domain(s): northstar-verify-login.xyz",
+            "Impersonated brand: Northstar Bank"
+          ],
+          "distinctIndicators": [
+            "Different channels (URL vs MESSAGE)",
+            "Only in source: Potential impersonation of Northstar Bank",
+            "Only in source: High-abuse TLD (.xyz)",
+            "Only in match: Credential Harvesting",
+            "Only in match: Fear & Coercion"
+          ],
+          "explanation": "Deception fingerprints align at 66% based on 2 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        }
+      ],
+      "extractedDomains": [
+        "northstar-verify-login.xyz"
+      ],
+      "impersonatedBrands": [
+        "Northstar Bank"
+      ],
+      "senderIdentities": [],
+      "correlatedInvestigationIds": [
+        "INV-1001",
+        "INV-1004"
+      ],
+      "campaignId": "CMP-001",
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as URL and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 8,
+          "detail": "Extracted 1 domain(s), 1 brand indicator(s), and 4 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Potential impersonation of Northstar Bank, High-abuse TLD (.xyz), Credential/action path keywords (secure, otp)."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "High-Risk Suspicious URL (baseline severity 74/100, confidence 94%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 4 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-23F4C5C3."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1006",
+      "title": "Legitimate Northstar Bank Urgent Alert",
+      "channel": "message",
+      "submittedAt": "2026-12-28T06:27:37.497Z",
+      "updatedAt": "2026-12-28T06:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 5 — Legitimate Urgent Notice",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "Legitimate Urgent Notification",
+      "threatCategory": "Benign Transactional Alert",
+      "riskScore": 6,
+      "riskLevel": "low",
+      "confidence": 63,
+      "insufficientEvidence": false,
+      "summary": "Legitimate Urgent Notification. Scored 6/100 risk with 63% confidence based on 1 threat indicator(s) and mitigating legitimate-context signals.",
+      "recommendedActions": [
+        "Appears benign. Continue following standard hygiene by never sharing one-time codes."
+      ],
+      "originalPayload": {
+        "text": "Northstar Bank Urgent Alert: A sign-in attempt on your account was blocked. We will never ask for your OTP, PIN, or password. If this was you, no action is required. To review activity, log in via our official app or call the number on the back of your card.",
+        "sender": "NSBANK"
+      },
+      "messageAnalysis": {
+        "classification": "Legitimate Urgent Notification",
+        "threatCategory": "Benign Transactional Alert",
+        "senderInfo": "NSBANK",
+        "content": "Northstar Bank Urgent Alert: A sign-in attempt on your account was blocked. We will never ask for your OTP, PIN, or password. If this was you, no action is required. To review activity, log in via our official app or call the number on the back of your card.",
+        "extractedUrls": [],
+        "tactics": [],
+        "highlights": [
+          {
+            "start": 76,
+            "end": 93,
+            "text": "We will never ask",
+            "reason": "Explicit anti-phishing safety warning present",
+            "category": "legitimate_context",
+            "severity": "low"
+          },
+          {
+            "start": 103,
+            "end": 106,
+            "text": "OTP",
+            "reason": "References sensitive authentication secrets in an unsolicited messaging context.",
+            "category": "credentials",
+            "severity": "high"
+          },
+          {
+            "start": 116,
+            "end": 124,
+            "text": "password",
+            "reason": "References sensitive authentication secrets in an unsolicited messaging context.",
+            "category": "credentials",
+            "severity": "high"
+          },
+          {
+            "start": 143,
+            "end": 164,
+            "text": "no action is required",
+            "reason": "No forced action requested from recipient",
+            "category": "legitimate_context",
+            "severity": "low"
+          },
+          {
+            "start": 186,
+            "end": 213,
+            "text": "log in via our official app",
+            "reason": "Directs user to official app/card rather than embedded link",
+            "category": "legitimate_context",
+            "severity": "low"
+          }
+        ],
+        "legitimateUrgencySignals": [
+          "Explicit anti-phishing safety warning present",
+          "No forced action requested from recipient",
+          "Directs user to official app/card rather than embedded link"
+        ],
+        "riskScore": 4,
+        "confidence": 63,
+        "recommendedAction": "Appears benign. Continue following standard hygiene by never sharing one-time codes."
+      },
+      "evidence": [
+        {
+          "id": "msg-otp-mention",
+          "title": "Credential Exposure Risk",
+          "category": "credentials",
+          "severity": "high",
+          "weight": 14,
+          "detected": "OTP",
+          "location": "Message body",
+          "whyItMatters": "References sensitive authentication secrets in an unsolicited messaging context.",
+          "impact": "Contributed +14 raw risk signal toward credential exposure risk."
+        },
+        {
+          "id": "msg-legitimate-context",
+          "title": "Legitimate transactional context detected",
+          "category": "benign_context",
+          "severity": "info",
+          "weight": -28,
+          "detected": "Explicit anti-phishing safety warning present; No forced action requested from recipient; Directs user to official app/card rather than embedded link",
+          "location": "Message body",
+          "whyItMatters": "Messages containing words like \"urgent\" or \"account\" are not automatically malicious when they omit credential requests, avoid deceptive links, and instruct users to use official channels.",
+          "impact": "Applied -28 false-positive mitigation adjustment."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 0,
+          "weight": 18,
+          "weightedContribution": 0
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 0,
+          "weight": 24,
+          "weightedContribution": 0
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 0,
+          "weight": 22,
+          "weightedContribution": 0
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 35,
+          "weight": 18,
+          "weightedContribution": 6
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-42D9BCEF",
+        "tactics": [],
+        "impersonatedBrands": [
+          "Northstar Bank"
+        ],
+        "urlProfile": [],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Credential Exposure Risk"
+        ],
+        "linguisticFeatures": [],
+        "channelStructure": "message",
+        "signatureTokens": [
+          "brand:northstar bank",
+          "cred:credential exposure risk"
+        ]
+      },
+      "fingerprintMatches": [],
+      "extractedDomains": [],
+      "impersonatedBrands": [
+        "Northstar Bank"
+      ],
+      "senderIdentities": [
+        "NSBANK"
+      ],
+      "correlatedInvestigationIds": [],
+      "campaignId": null,
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as MESSAGE and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 8,
+          "detail": "Extracted 0 domain(s), 1 brand indicator(s), and 0 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "No deceptive pattern matches triggered."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "Legitimate Urgent Notification (baseline severity 4/100, confidence 63%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 2 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-42D9BCEF."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1007",
+      "title": "Standalone ApexCorp SSO Phishing URL",
+      "channel": "url",
+      "submittedAt": "2026-12-28T11:27:37.497Z",
+      "updatedAt": "2026-12-28T11:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "Scenario 6 — Embedded Email URL",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "High-Risk Suspicious URL",
+      "threatCategory": "Brand Spoofing URL",
+      "riskScore": 68,
+      "riskLevel": "high",
+      "confidence": 94,
+      "insufficientEvidence": false,
+      "summary": "High-Risk Suspicious URL. Scored 68/100 risk with 94% confidence based on 4 threat indicator(s).",
+      "recommendedActions": [
+        "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+      ],
+      "originalPayload": {
+        "url": "https://apexcorp.sso-verify.xyz/auth/login?sso=expired"
+      },
+      "urlAnalysis": {
+        "rawUrl": "https://apexcorp.sso-verify.xyz/auth/login?sso=expired",
+        "normalizedUrl": "https://apexcorp.sso-verify.xyz/auth/login?sso=expired",
+        "parsedValid": true,
+        "protocol": "https:",
+        "hostname": "apexcorp.sso-verify.xyz",
+        "registeredDomain": "sso-verify.xyz",
+        "subdomains": [
+          "apexcorp"
+        ],
+        "subdomainDepth": 1,
+        "tld": "xyz",
+        "port": null,
+        "path": "/auth/login",
+        "query": "?sso=expired",
+        "hasIpAddress": false,
+        "hasPunycode": false,
+        "hasHomoglyphs": false,
+        "homoglyphChars": [],
+        "isShortener": false,
+        "hasEmbeddedCredentials": false,
+        "hasUnusualEncoding": false,
+        "usesSuspiciousPort": false,
+        "usesHttps": true,
+        "suspiciousQueryKeys": [
+          "sso"
+        ],
+        "brandMatch": {
+          "brand": "ApexCorp IT",
+          "officialDomain": "apexcorp.com",
+          "similarity": 0.91,
+          "method": "brand keyword placement analysis",
+          "reason": "Hostname embeds \"apexcorp\" outside official registered domain \"apexcorp.com\" (registered domain is \"sso-verify.xyz\")."
+        },
+        "riskScore": 74,
+        "confidence": 94,
+        "tokenHighlights": [
+          {
+            "segment": "https://",
+            "role": "protocol",
+            "suspicious": false,
+            "note": "HTTPS encrypts transit only; it does not verify site legitimacy."
+          },
+          {
+            "segment": "apexcorp.",
+            "role": "subdomain",
+            "suspicious": true
+          },
+          {
+            "segment": "sso-verify",
+            "role": "domain",
+            "suspicious": true,
+            "note": "Hostname embeds \"apexcorp\" outside official registered domain \"apexcorp.com\" (registered domain is \"sso-verify.xyz\")."
+          },
+          {
+            "segment": ".xyz",
+            "role": "tld",
+            "suspicious": true,
+            "note": "Top-level domain .xyz is frequently abused in transient phishing infrastructure."
+          },
+          {
+            "segment": "/auth/login",
+            "role": "path",
+            "suspicious": true,
+            "note": "Sensitive action keywords in path: login, auth."
+          },
+          {
+            "segment": "?sso=expired",
+            "role": "query",
+            "suspicious": true,
+            "note": "Suspicious query parameters: sso."
+          }
+        ],
+        "flags": [
+          "Potential impersonation of ApexCorp IT",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (login, auth)",
+          "Sensitive query parameters (sso)"
+        ],
+        "reputationStatus": "unavailable_external_feed",
+        "reputationNote": "External threat reputation lookups (e.g., VirusTotal, PhishTank API) are not configured. Score reflects local static structural analysis only.",
+        "recommendedAction": "Treat as suspicious. Verify the target domain independently via bookmarks or official support channels."
+      },
+      "evidence": [
+        {
+          "id": "url-brand-spoof",
+          "title": "Possible ApexCorp IT brand impersonation",
+          "category": "impersonation",
+          "severity": "critical",
+          "weight": 36,
+          "detected": "sso-verify.xyz",
+          "location": "Hostname / registered domain",
+          "whyItMatters": "Hostname embeds \"apexcorp\" outside official registered domain \"apexcorp.com\" (registered domain is \"sso-verify.xyz\"). Detected via brand keyword placement analysis.",
+          "impact": "Major indicator of phishing or lookalike spoofing."
+        },
+        {
+          "id": "url-tld",
+          "title": "Elevated-risk top-level domain (.xyz)",
+          "category": "url",
+          "severity": "low",
+          "weight": 12,
+          "detected": ".xyz",
+          "location": "Domain suffix",
+          "whyItMatters": "Low-cost, loosely policed TLDs are disproportionately used in short-lived phishing campaigns.",
+          "impact": "Contributed minor risk weight; not conclusive on its own."
+        },
+        {
+          "id": "url-path-keywords",
+          "title": "Sensitive authentication keywords in URL path",
+          "category": "credentials",
+          "severity": "moderate",
+          "weight": 16,
+          "detected": "/auth/login",
+          "location": "URL path",
+          "whyItMatters": "Authentication or verification terms paired with suspicious domain traits indicate a likely credential-harvesting lure.",
+          "impact": "Corroborated suspicious domain structure."
+        },
+        {
+          "id": "url-query-keys",
+          "title": "Suspicious query parameters",
+          "category": "url",
+          "severity": "low",
+          "weight": 10,
+          "detected": "sso",
+          "location": "URL query string",
+          "whyItMatters": "Parameters referencing redirect targets, tokens, or logins can facilitate phishing redirects or session lures.",
+          "impact": "Minor increase in structural risk."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 0,
+          "weight": 18,
+          "weightedContribution": 0
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 80,
+          "weight": 24,
+          "weightedContribution": 19
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 44,
+          "weight": 22,
+          "weightedContribution": 10
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 40,
+          "weight": 18,
+          "weightedContribution": 7
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 0,
+          "weight": 10,
+          "weightedContribution": 0
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-BC8CF72F",
+        "tactics": [
+          "Potential impersonation of ApexCorp IT",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (login, auth)",
+          "Sensitive query parameters (sso)"
+        ],
+        "impersonatedBrands": [
+          "ApexCorp IT"
+        ],
+        "urlProfile": [
+          "Potential impersonation of ApexCorp IT",
+          "High-abuse TLD (.xyz)",
+          "Credential/action path keywords (login, auth)",
+          "Sensitive query parameters (sso)"
+        ],
+        "financialPatterns": [],
+        "credentialPatterns": [
+          "Sensitive authentication keywords in URL path"
+        ],
+        "linguisticFeatures": [],
+        "channelStructure": "url",
+        "signatureTokens": [
+          "brand:apexcorp it",
+          "cred:sensitive authentication keywords in url path",
+          "tactic:credential/action path keywords (login, auth)",
+          "tactic:high-abuse tld (.xyz)",
+          "tactic:potential impersonation of apexcorp it",
+          "tactic:sensitive query parameters (sso)",
+          "url:credential/action path keywo",
+          "url:high-abuse tld (.xyz)",
+          "url:potential impersonation of a",
+          "url:sensitive query parameters ("
+        ]
+      },
+      "fingerprintMatches": [
+        {
+          "targetInvestigationId": "INV-1002",
+          "targetTitle": "ApexCorp IT Mandatory Password Reset",
+          "targetFingerprintId": "DDF-F744B475",
+          "similarityScore": 64,
+          "sharedIndicators": [
+            "Shared domain(s): sso-verify.xyz",
+            "Impersonated brand: ApexCorp IT"
+          ],
+          "distinctIndicators": [
+            "Different channels (URL vs EMAIL)",
+            "Only in source: Potential impersonation of ApexCorp IT",
+            "Only in source: High-abuse TLD (.xyz)",
+            "Only in match: Email Authentication Failure",
+            "Only in match: Reply-To Redirection"
+          ],
+          "explanation": "Deception fingerprints align at 64% based on 2 shared behavioral/infrastructure indicator(s).",
+          "attributionCaveat": "Fingerprint similarity indicates comparable social-engineering or infrastructure characteristics; it does not prove common ownership or attacker attribution."
+        }
+      ],
+      "extractedDomains": [
+        "sso-verify.xyz"
+      ],
+      "impersonatedBrands": [
+        "ApexCorp IT"
+      ],
+      "senderIdentities": [],
+      "correlatedInvestigationIds": [
+        "INV-1002"
+      ],
+      "campaignId": "CMP-002",
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as URL and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 8,
+          "detail": "Extracted 1 domain(s), 1 brand indicator(s), and 4 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Potential impersonation of ApexCorp IT, High-abuse TLD (.xyz), Credential/action path keywords (login, auth)."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "High-Risk Suspicious URL (baseline severity 74/100, confidence 94%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 4 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-BC8CF72F."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    },
+    {
+      "id": "INV-1008",
+      "title": "Executive Wire Diversion (BEC) Attempt",
+      "channel": "email",
+      "submittedAt": "2026-12-29T09:27:37.497Z",
+      "updatedAt": "2026-12-29T09:27:37.497Z",
+      "isDemo": true,
+      "demoScenarioLabel": "BEC Fraud Demonstration",
+      "detectionEngine": "Local Heuristic & Structural Detection Pipeline",
+      "classification": "High-Risk Suspicious Email",
+      "threatCategory": "Suspicious Solicitation",
+      "riskScore": 59,
+      "riskLevel": "high",
+      "confidence": 72,
+      "insufficientEvidence": false,
+      "summary": "High-Risk Suspicious Email. Scored 59/100 risk with 72% confidence based on 3 threat indicator(s).",
+      "recommendedActions": [
+        "Verify the request directly with the purported sender via a known internal channel or phone number."
+      ],
+      "originalPayload": {
+        "text": "Hi Finance,\n\nI am in a closed board meeting and need you to process this invoice today. Please use the updated bank details for our new beneficiary account. Do not call me to verify and keep this confidential until the acquisition closes.\n\nRegards,\nManaging Director",
+        "sender": "CEO Office <exec.director.office@gmail.com>",
+        "subject": "Urgent wire transfer — keep this confidential",
+        "recipient": "finance@apexcorp.com",
+        "displayName": "CEO Office"
+      },
+      "emailAnalysis": {
+        "classification": "High-Risk Suspicious Email",
+        "threatCategory": "Suspicious Solicitation",
+        "authenticityAssessment": "Suspicious authenticity — independent out-of-band confirmation required.",
+        "subject": "Urgent wire transfer — keep this confidential",
+        "senderAddress": "exec.director.office@gmail.com",
+        "displayName": "CEO Office",
+        "recipient": "finance@apexcorp.com",
+        "body": "Hi Finance,\n\nI am in a closed board meeting and need you to process this invoice today. Please use the updated bank details for our new beneficiary account. Do not call me to verify and keep this confidential until the acquisition closes.\n\nRegards,\nManaging Director",
+        "rawHeaders": "",
+        "headerAuth": {
+          "spf": "unavailable",
+          "dkim": "unavailable",
+          "dmarc": "unavailable",
+          "replyToMismatch": null,
+          "returnPathMismatch": null,
+          "headersProvided": false,
+          "summary": "No raw email headers were supplied; SPF, DKIM, DMARC, Reply-To, and Return-Path checks are unavailable and not assumed."
+        },
+        "senderBrandMismatch": {
+          "detected": true,
+          "claimedBrand": "CEO Office",
+          "senderDomain": "gmail.com",
+          "explanation": "Display name claims internal corporate role (\"CEO Office\") from a free email provider (gmail.com)."
+        },
+        "becIndicators": [
+          "Corporate role display name sent from consumer email domain",
+          "Matches executive/vendor payment-diversion or confidentiality patterns typical of BEC fraud."
+        ],
+        "templateSimilarityScore": 24,
+        "extractedUrls": [],
+        "tactics": [
+          "Executive / Internal Impersonation",
+          "Business Email Compromise (BEC)",
+          "Artificial Urgency"
+        ],
+        "highlights": [
+          {
+            "start": 60,
+            "end": 86,
+            "text": "process this invoice today",
+            "reason": "Matches executive/vendor payment-diversion or confidentiality patterns typical of BEC fraud.",
+            "category": "financial",
+            "severity": "critical"
+          },
+          {
+            "start": 103,
+            "end": 123,
+            "text": "updated bank details",
+            "reason": "Matches executive/vendor payment-diversion or confidentiality patterns typical of BEC fraud.",
+            "category": "financial",
+            "severity": "critical"
+          },
+          {
+            "start": 132,
+            "end": 147,
+            "text": "new beneficiary",
+            "reason": "Matches executive/vendor payment-diversion or confidentiality patterns typical of BEC fraud.",
+            "category": "financial",
+            "severity": "critical"
+          }
+        ],
+        "legitimateUrgencySignals": [],
+        "riskScore": 68,
+        "confidence": 72,
+        "recommendedAction": "Verify the request directly with the purported sender via a known internal channel or phone number."
+      },
+      "evidence": [
+        {
+          "id": "email-headers-missing",
+          "title": "Raw authentication headers unavailable",
+          "category": "headers",
+          "severity": "info",
+          "weight": 0,
+          "detected": "No raw headers submitted",
+          "location": "Header section",
+          "whyItMatters": "SPF, DKIM, and DMARC cannot be verified without raw headers. Sentinel AI does not guess authentication outcomes.",
+          "impact": "Confidence adjusted to reflect missing header telemetry."
+        },
+        {
+          "id": "email-role-spoof",
+          "title": "Corporate role spoofed via consumer email domain",
+          "category": "impersonation",
+          "severity": "high",
+          "weight": 24,
+          "detected": "CEO Office <exec.director.office@gmail.com>",
+          "location": "From header",
+          "whyItMatters": "Display name claims internal corporate role (\"CEO Office\") from a free email provider (gmail.com).",
+          "impact": "Commonly used in BEC impersonation campaigns."
+        },
+        {
+          "id": "email-bec-wire",
+          "title": "Business Email Compromise (BEC)",
+          "category": "financial",
+          "severity": "critical",
+          "weight": 34,
+          "detected": "process this invoice today",
+          "location": "Email body",
+          "whyItMatters": "Matches executive/vendor payment-diversion or confidentiality patterns typical of BEC fraud.",
+          "impact": "Added +34 raw risk signal toward Business Email Compromise (BEC)."
+        },
+        {
+          "id": "email-urgency",
+          "title": "Artificial Urgency",
+          "category": "linguistic",
+          "severity": "moderate",
+          "weight": 10,
+          "detected": "Urgent wire transfer — keep this confidential",
+          "location": "Email subject",
+          "whyItMatters": "Applies time pressure to reduce analyst or employee verification.",
+          "impact": "Added +10 raw risk signal toward Artificial Urgency."
+        }
+      ],
+      "riskBreakdown": [
+        {
+          "key": "linguistic",
+          "label": "Linguistic Manipulation",
+          "score": 22,
+          "weight": 18,
+          "weightedContribution": 4
+        },
+        {
+          "key": "impersonation",
+          "label": "Identity & Header Spoofing",
+          "score": 53,
+          "weight": 24,
+          "weightedContribution": 13
+        },
+        {
+          "key": "url",
+          "label": "URL Infrastructure Risk",
+          "score": 0,
+          "weight": 22,
+          "weightedContribution": 0
+        },
+        {
+          "key": "credentials",
+          "label": "Credential Harvesting",
+          "score": 0,
+          "weight": 18,
+          "weightedContribution": 0
+        },
+        {
+          "key": "financial",
+          "label": "Financial Fraud Signals",
+          "score": 85,
+          "weight": 10,
+          "weightedContribution": 9
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-Channel Correlation",
+          "score": 0,
+          "weight": 8,
+          "weightedContribution": 0
+        }
+      ],
+      "fingerprint": {
+        "id": "DDF-73DEDE31",
+        "tactics": [
+          "Executive / Internal Impersonation",
+          "Business Email Compromise (BEC)",
+          "Artificial Urgency"
+        ],
+        "impersonatedBrands": [],
+        "urlProfile": [],
+        "financialPatterns": [
+          "Business Email Compromise (BEC)"
+        ],
+        "credentialPatterns": [],
+        "linguisticFeatures": [
+          "Artificial Urgency"
+        ],
+        "channelStructure": "email",
+        "signatureTokens": [
+          "fin:business email compromise (bec)",
+          "tactic:artificial urgency",
+          "tactic:business email compromise (bec)",
+          "tactic:executive / internal impersonation"
+        ]
+      },
+      "fingerprintMatches": [],
+      "extractedDomains": [
+        "gmail.com"
+      ],
+      "impersonatedBrands": [],
+      "senderIdentities": [
+        "exec.director.office@gmail.com"
+      ],
+      "correlatedInvestigationIds": [],
+      "campaignId": null,
+      "pipelineStages": [
+        {
+          "key": "normalization",
+          "label": "Input normalization",
+          "status": "completed",
+          "durationMs": 4,
+          "detail": "Classified channel as EMAIL and sanitized untrusted payload."
+        },
+        {
+          "key": "feature_extraction",
+          "label": "Feature extraction",
+          "status": "completed",
+          "durationMs": 8,
+          "detail": "Extracted 1 domain(s), 0 brand indicator(s), and 3 behavioral signal(s)."
+        },
+        {
+          "key": "pattern_identification",
+          "label": "Suspicious pattern identification",
+          "status": "completed",
+          "durationMs": 11,
+          "detail": "Matched: Executive / Internal Impersonation, Business Email Compromise (BEC), Artificial Urgency."
+        },
+        {
+          "key": "classification",
+          "label": "Threat classification",
+          "status": "completed",
+          "durationMs": 6,
+          "detail": "High-Risk Suspicious Email (baseline severity 68/100, confidence 72%)."
+        },
+        {
+          "key": "evidence_generation",
+          "label": "Evidence generation",
+          "status": "completed",
+          "durationMs": 7,
+          "detail": "Generated 4 explainable evidence item(s) and weighted risk breakdown."
+        },
+        {
+          "key": "correlation",
+          "label": "Cross-channel correlation",
+          "status": "completed",
+          "durationMs": 9,
+          "detail": "Cross-referenced domains, brands, senders, and fingerprints across stored investigations."
+        },
+        {
+          "key": "final_assessment",
+          "label": "Final intelligence assessment",
+          "status": "completed",
+          "durationMs": 5,
+          "detail": "Completed assessment with Deception Fingerprint DDF-73DEDE31."
+        }
+      ],
+      "geminiEnrichment": {
+        "status": "disabled"
+      }
+    }
+  ],
+  "evaluationRuns": [
+    {
+      "id": "EVAL-MY8V131S",
+      "name": "Synthetic Baseline Benchmark (24 Samples)",
+      "datasetSource": "synthetic_demo",
+      "timestamp": "2026-12-29T15:27:37.648Z",
+      "sampleCount": 24,
+      "trainCount": 6,
+      "testCount": 24,
+      "threshold": 45,
+      "overall": {
+        "tp": 14,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100,
+        "accuracy": 100,
+        "fpr": 0,
+        "fnr": 0
+      },
+      "byChannel": {
+        "message": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "accuracy": 100,
+          "fpr": 0,
+          "fnr": 0,
+          "count": 8
+        },
+        "email": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "accuracy": 100,
+          "fpr": 0,
+          "fnr": 0,
+          "count": 8
+        },
+        "url": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "accuracy": 100,
+          "fpr": 0,
+          "fnr": 0,
+          "count": 8
+        }
+      },
+      "distribution": [
+        {
+          "channel": "message",
+          "malicious": 4,
+          "benign": 4
+        },
+        {
+          "channel": "email",
+          "malicious": 5,
+          "benign": 3
+        },
+        {
+          "channel": "url",
+          "malicious": 5,
+          "benign": 3
+        }
+      ],
+      "robustness": [
+        {
+          "testType": "paraphrasing",
+          "label": "Text Paraphrasing",
+          "sampleCount": 6,
+          "preservedCount": 6,
+          "retentionRate": 100,
+          "avgScoreDelta": 0,
+          "examples": [
+            {
+              "original": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "perturbed": "URGENT: Your Northstar Bank account will be locked within 2 hours. provide your 6-digit OTP at http:",
+              "originalScore": 100,
+              "perturbedScore": 100,
+              "preserved": true
+            },
+            {
+              "original": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "perturbed": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund within 1 hour via ",
+              "originalScore": 72,
+              "perturbedScore": 72,
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "testType": "character_substitution",
+          "label": "Character Substitutions (Leetspeak)",
+          "sampleCount": 6,
+          "preservedCount": 6,
+          "retentionRate": 100,
+          "avgScoreDelta": -0.2,
+          "examples": [
+            {
+              "original": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "perturbed": "URGENT: Your n0rthstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "originalScore": 100,
+              "perturbedScore": 100,
+              "preserved": true
+            },
+            {
+              "original": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "perturbed": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "originalScore": 72,
+              "perturbedScore": 72,
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "testType": "url_obfuscation",
+          "label": "URL Encoding & Scheme Obfuscation",
+          "sampleCount": 6,
+          "preservedCount": 6,
+          "retentionRate": 100,
+          "avgScoreDelta": 0,
+          "examples": [
+            {
+              "original": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "perturbed": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "originalScore": 100,
+              "perturbedScore": 100,
+              "preserved": true
+            },
+            {
+              "original": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "perturbed": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "originalScore": 72,
+              "perturbedScore": 72,
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "testType": "format_variation",
+          "label": "Case & Delimiter Formatting Noise",
+          "sampleCount": 6,
+          "preservedCount": 6,
+          "retentionRate": 100,
+          "avgScoreDelta": 0,
+          "examples": [
+            {
+              "original": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "perturbed": "  URGENT: YOUR NORTHSTAR BANK ACCOUNT WILL BE SUSPENDED WITHIN 2 HOURS  --  SHARE YOUR 6-DIGIT OTP A",
+              "originalScore": 100,
+              "perturbedScore": 100,
+              "preserved": true
+            },
+            {
+              "original": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "perturbed": "  CONGRATULATIONS! YOU HAVE WON A $1,500 GIFT CARD LOTTERY PRIZE  --  CLAIM YOUR REFUND IMMEDIATELY ",
+              "originalScore": 72,
+              "perturbedScore": 72,
+              "preserved": true
+            }
+          ]
+        },
+        {
+          "testType": "noisy_incomplete",
+          "label": "Noisy / Truncated Inputs",
+          "sampleCount": 6,
+          "preservedCount": 6,
+          "retentionRate": 100,
+          "avgScoreDelta": -22,
+          "examples": [
+            {
+              "original": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "perturbed": "URGENT: Your Northstar Bank account will be suspended within 2 hours. Share your 6-digit OTP at http",
+              "originalScore": 100,
+              "perturbedScore": 94,
+              "preserved": true
+            },
+            {
+              "original": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediately via bi",
+              "perturbed": "Congratulations! You have won a $1,500 gift card lottery prize. Claim your refund immediatel ... [tr",
+              "originalScore": 72,
+              "perturbedScore": 46,
+              "preserved": true
+            }
+          ]
+        }
+      ],
+      "misclassified": [],
+      "notes": "Metrics computed live by running the local rule/heuristic detection pipeline against the 24-record synthetic demonstration dataset. External benchmark corpora (SMS Spam Collection, Enron, PhishTank) are not bundled."
+    }
+  ],
+  "settings": {
+    "riskWeights": {
+      "linguistic": 18,
+      "impersonation": 24,
+      "url": 22,
+      "credentials": 18,
+      "financial": 10,
+      "correlation": 8
+    },
+    "enableGeminiEnrichment": true,
+    "autoCorrelate": true,
+    "redactSensitiveTokensInReports": true,
+    "insufficientEvidenceMinChars": 12,
+    "analystName": "R. Deshmukh",
+    "analystRole": "Lead Threat Analyst",
+    "organization": "Sentinel SOC Operations"
+  }
+}

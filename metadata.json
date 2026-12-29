@@ -1,0 +1,6 @@
+{
+  "name": "SENTINEL AI",
+  "description": "AI-powered digital threat intelligence, deception detection, and cross-channel correlation platform for SMS, emails, and URLs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
